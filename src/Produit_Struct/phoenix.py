@@ -6,6 +6,7 @@ import numpy as np
 class PhoenixParams:
     # Marché
     S0: float = 100.0
+    S_ref: float = 100.0
     r: float = 0.03
     q: float = 0.0
     sigma: float = 0.20
@@ -28,7 +29,7 @@ def calculer_flux_phoenix(p, S, nb_traj):
     for j in range(nb_traj):       # Parcours des trajectoires
         memoire_coupon = 0
         for i in range(nb_obs):    # Parcours des dates
-            niveau_SJ = S[j, i] / p.S0
+            niveau_SJ = S[j, i] / p.S_ref
 
             if(i<nb_obs -1):
                 if(niveau_SJ >= p.barriere_rappel):

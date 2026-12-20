@@ -2,14 +2,14 @@ import numpy as np
 import matplotlib.pyplot as plt
 
 
-def convergence(calculer_prix_pour_N, liste_N):
+def convergence(p, calculer_prix_pour_N, liste_N,seed):
 
     liste_prix = []
     liste_SE = []
 
     for N in liste_N:
 
-        Prix, SE, IC_min, IC_max = calculer_prix_pour_N(N)
+        Prix, SE, IC_min, IC_max = calculer_prix_pour_N(p, N, seed)
 
         liste_prix.append(Prix)
         liste_SE.append(SE)
